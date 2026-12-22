@@ -576,7 +576,7 @@ function calculate() {
               <h1 className="text-xl font-bold tracking-tight">
                 TokenWise<span className="text-teal-400">.</span>
               </h1>
-              <p className="text-[10px] tracking-widest text-slate-500">
+              <p className="text-[10px] tracking-widest text-slate-400">
                 LLM COST INTELLIGENCE
               </p>
             </div>
@@ -656,9 +656,12 @@ function calculate() {
               SMART AI INTAKE
             </p>
 
-            <h3 className="text-xl font-bold">
+            <label
+              htmlFor="intake-description"
+              className="block text-xl font-bold"
+            >
               Describe your AI workload
-            </h3>
+            </label>
 
             <p className="mt-2 text-sm leading-6 text-slate-400">
               Describe your application in normal English.
@@ -667,6 +670,8 @@ function calculate() {
           </div>
 
           <textarea
+            id="intake-description"
+            name="description"
             value={intakeText}
             onChange={(e) => setIntakeText(e.target.value)}
             placeholder="Example: I use GPT-5.2 for a customer support chatbot with 40,000 monthly requests, 2,000 input tokens and 500 output tokens."
@@ -689,13 +694,13 @@ function calculate() {
           )}
 
           <div className="mt-4 flex flex-wrap gap-3 text-xs">
-            <span className="text-slate-500">Field indicators:</span>
+            <span className="text-slate-400">Field indicators:</span>
             <span className="text-emerald-300">● Provided</span>
             <span className="text-amber-300">● Inferred — review</span>
             <span className="text-sky-300">● Edited</span>
           </div>
 
-          <p className="mt-3 text-xs text-slate-500">
+          <p className="mt-3 text-xs text-slate-400">
             Extracted values will appear in the editable workload form below.
           </p>
         </div>
@@ -716,7 +721,7 @@ function calculate() {
                     <h4 className="font-semibold">
                       Workload {index + 1}
                     </h4>
-                    <p className="text-xs text-slate-500">
+                    <p className="text-xs text-slate-400">
                       Configure your current usage
                     </p>
                   </div>
@@ -735,12 +740,17 @@ function calculate() {
 
               <div className="grid gap-5 sm:grid-cols-2">
                 <div className="sm:col-span-2">
-                  <label className="mb-2 block text-sm text-slate-300">
+                  <label
+                    htmlFor={`workload-name-${item.id}`}
+                    className="mb-2 block text-sm text-slate-200"
+                  >
                     Workload name
                     {badge(item, "name")}
                   </label>
 
                   <input
+                    id={`workload-name-${item.id}`}
+                    name={`workload-name-${item.id}`}
                     value={item.name}
                     onChange={(e) =>
                       updateWorkload(item.id, "name", e.target.value)
@@ -751,12 +761,17 @@ function calculate() {
                 </div>
 
                 <div>
-  <label className="mb-2 block text-sm text-slate-300">
+  <label
+    htmlFor={`provider-${item.id}`}
+    className="mb-2 block text-sm text-slate-200"
+  >
     Current AI provider
     {badge(item, "provider")}
   </label>
 
   <select
+    id={`provider-${item.id}`}
+    name={`provider-${item.id}`}
     value={item.provider}
     onChange={(e) => {
       const nextProvider = e.target.value;
@@ -778,12 +793,17 @@ function calculate() {
 </div>
 
 <div>
-  <label className="mb-2 block text-sm text-slate-300">
+  <label
+    htmlFor={`model-${item.id}`}
+    className="mb-2 block text-sm text-slate-200"
+  >
     Current model
     {badge(item, "model")}
   </label>
 
   <select
+    id={`model-${item.id}`}
+    name={`model-${item.id}`}
     value={item.model}
     onChange={(e) =>
       updateWorkload(item.id, "model", e.target.value)
@@ -799,31 +819,14 @@ function calculate() {
 </div>
 
                 <div>
-                  <label className="mb-2 block text-sm text-slate-300">
-                    Current model
-                    {badge(item, "model")}
-                  </label>
-
-                  <select
-                    value={item.model}
-                    onChange={(e) =>
-                      updateWorkload(item.id, "model", e.target.value)
-                    }
-                    className="field"
-                  >
-                    {providers[item.provider].map((model) => (
-                      <option key={model}>{model}</option>
-                    ))}
-                  </select>
-                </div>
-
-                <div>
-                  <label className="mb-2 block text-sm text-slate-300">
+                  <label htmlFor={`requests-${item.id}`} className="mb-2 block text-sm text-slate-200">
                     Monthly requests
                     {badge(item, "requests")}
                   </label>
 
                   <input
+                    id={`requests-${item.id}`}
+                    name={`requests-${item.id}`}
                     type="number"
                     min="1"
                     value={item.requests}
@@ -839,12 +842,14 @@ function calculate() {
                 </div>
 
                 <div>
-                  <label className="mb-2 block text-sm text-slate-300">
+                  <label htmlFor={`inputTokens-${item.id}`} className="mb-2 block text-sm text-slate-200">
                     Average input tokens / request
                     {badge(item, "inputTokens")}
                   </label>
 
                   <input
+                    id={`inputTokens-${item.id}`}
+                    name={`inputTokens-${item.id}`}
                     type="number"
                     min="0"
                     value={item.inputTokens}
@@ -860,12 +865,14 @@ function calculate() {
                 </div>
 
                 <div>
-                  <label className="mb-2 block text-sm text-slate-300">
+                  <label htmlFor={`outputTokens-${item.id}`} className="mb-2 block text-sm text-slate-200">
                     Average output tokens / request
                     {badge(item, "outputTokens")}
                   </label>
 
                   <input
+                    id={`outputTokens-${item.id}`}
+                    name={`outputTokens-${item.id}`}
                     type="number"
                     min="0"
                     value={item.outputTokens}
@@ -881,12 +888,14 @@ function calculate() {
                 </div>
 
                 <div>
-                  <label className="mb-2 block text-sm text-slate-300">
+                  <label htmlFor={`task-${item.id}`} className="mb-2 block text-sm text-slate-200">
                     Task type
                     {badge(item, "task")}
                   </label>
 
                   <select
+                    id={`task-${item.id}`}
+                    name={`task-${item.id}`}
                     value={item.task}
                     onChange={(e) =>
                       updateWorkload(item.id, "task", e.target.value)
@@ -907,12 +916,14 @@ function calculate() {
                 </div>
 
                 <div className="sm:col-span-2">
-                  <label className="mb-2 block text-sm text-slate-300">
+                  <label htmlFor={`quality-${item.id}`} className="mb-2 block text-sm text-slate-200">
                     Quality requirement
                     {badge(item, "quality")}
                   </label>
 
                   <select
+                    id={`quality-${item.id}`}
+                    name={`quality-${item.id}`}
                     value={item.quality}
                     onChange={(e) =>
                       updateWorkload(item.id, "quality", e.target.value)
@@ -927,7 +938,7 @@ function calculate() {
 
                 <div>
                   <div className="mb-3 flex justify-between">
-                    <label className="text-sm text-slate-300">
+                    <label htmlFor={`cache-${item.id}`} className="text-sm text-slate-200">
                       Repeated input prefix
                       {badge(item, "cache")}
                     </label>
@@ -938,6 +949,8 @@ function calculate() {
                   </div>
 
                   <input
+                    id={`cache-${item.id}`}
+                    name={`cache-${item.id}`}
                     type="range"
                     min="0"
                     max="100"
@@ -952,14 +965,14 @@ function calculate() {
                     className="w-full accent-teal-400"
                   />
 
-                  <p className="mt-2 text-xs text-slate-500">
+                  <p className="mt-2 text-xs text-slate-400">
                     Shared system prompts and context.
                   </p>
                 </div>
 
                 <div>
                   <div className="mb-3 flex justify-between">
-                    <label className="text-sm text-slate-300">
+                    <label htmlFor={`committedCapacity-${item.id}`} className="text-sm text-slate-200">
                       Committed-capacity eligible traffic
                       {badge(item, "committedCapacity")}
                     </label>
@@ -970,6 +983,8 @@ function calculate() {
                   </div>
 
                   <input
+                    id={`committedCapacity-${item.id}`}
+                    name={`committedCapacity-${item.id}`}
                     type="range"
                     min="0"
                     max="100"
@@ -984,14 +999,14 @@ function calculate() {
                     className="w-full accent-teal-400"
                   />
 
-                  <p className="mt-2 text-xs text-slate-500">
+                  <p className="mt-2 text-xs text-slate-400">
                     Traffic covered by a provider commitment or reserved-capacity agreement. Leave at 0% if you do not have one.
                   </p>
                 </div>
 
                 <div>
                   <div className="mb-3 flex justify-between">
-                    <label className="text-sm text-slate-300">
+                    <label htmlFor={`batch-${item.id}`} className="text-sm text-slate-200">
                       Requests eligible for batch
                       {badge(item, "batch")}
                     </label>
@@ -1002,6 +1017,8 @@ function calculate() {
                   </div>
 
                   <input
+                    id={`batch-${item.id}`}
+                    name={`batch-${item.id}`}
                     type="range"
                     min="0"
                     max="100"
@@ -1016,7 +1033,7 @@ function calculate() {
                     className="w-full accent-teal-400"
                   />
 
-                  <p className="mt-2 text-xs text-slate-500">
+                  <p className="mt-2 text-xs text-slate-400">
                     Requests that can wait up to 24 hours.
                   </p>
                 </div>
@@ -1053,14 +1070,14 @@ function calculate() {
             : "Analyze my LLM costs →"}
         </button>
 
-        <p className="mt-4 text-center text-xs text-slate-500">
+        <p className="mt-4 text-center text-xs text-slate-400">
           Your workload is saved locally in this browser. No account required.
         </p>
       </section>
 
       <footer
         id="how-it-works"
-        className="border-t border-white/10 px-6 py-8 text-center text-xs text-slate-500"
+        className="border-t border-white/10 px-6 py-8 text-center text-xs text-slate-400"
       >
         <p>© 2026 TokenWise. Built for smarter AI infrastructure.</p>
         <p className="mt-2">
