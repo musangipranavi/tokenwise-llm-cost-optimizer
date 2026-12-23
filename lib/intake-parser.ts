@@ -1,4 +1,4 @@
-
+import { MODEL_PRICING } from "./model-pricing";
 export type IntakeDefaults = {
   name: string;
   provider: string;
@@ -45,24 +45,12 @@ function extractNumber(
   return undefined;
 }
 
-const models = [
-  { name: "GPT-5.2", provider: "OpenAI" },
-  { name: "GPT-5.1", provider: "OpenAI" },
-  { name: "GPT-5 Mini", provider: "OpenAI" },
-  { name: "Claude Opus 4.5", provider: "Anthropic" },
-  { name: "Claude Sonnet 4.5", provider: "Anthropic" },
-  { name: "Claude Haiku 4.5", provider: "Anthropic" },
-  { name: "Gemini 3 Pro", provider: "Google" },
-  { name: "Gemini 2.5 Pro", provider: "Google" },
-  { name: "Gemini 2.5 Flash", provider: "Google" },
-  { name: "Mistral Large", provider: "Mistral" },
-  { name: "DeepSeek V3", provider: "DeepSeek" },
-  { name: "DeepSeek R1", provider: "DeepSeek" },
-  { name: "DeepSeek Chat", provider: "DeepSeek" },
-  { name: "Llama 4 Maverick", provider: "Groq" },
-  { name: "Llama 3.3 70B", provider: "Groq" },
-  { name: "Llama 3.1 8B", provider: "Groq" },
-];
+const models = [...MODEL_PRICING]
+  .sort((a, b) => b.model.length - a.model.length)
+  .map((model) => ({
+    name: model.model,
+    provider: model.provider,
+  }));
 
 const providers = [
   "OpenAI",
