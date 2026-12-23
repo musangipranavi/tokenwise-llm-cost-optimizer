@@ -2,25 +2,31 @@
 
 ## Overview
 
-TokenWise uses **Vitest** for automated testing. The test suite currently contains 28 tests across three test files.
+TokenWise uses **Vitest** for automated testing. The current test suite contains **33 tests across four test files**.
 
-The tests cover cost calculations, optimization recommendations, and validation of structured AI intake output.
+The tests cover deterministic cost calculations, model recommendations, structured AI intake validation, and natural-language workload parsing.
 
 ## Test Environment
 
 - **Test framework:** Vitest
 - **Language:** TypeScript
-- **Command:** `npm test`
+- **Test files:** 4
+- **Total automated tests:** 33
+- **CI test command:** `npm run test:run`
 
-### How to Run
+## How to Run
 
-Run the following command from the project root:
+Run the following commands from the project root:
 
 ```bash
-npm test
+npm install
+npm run typecheck
+npm run lint
+npm run test:run
+npm run build
 ```
 
-Vitest currently runs in watch mode. Press `q` to exit after the test results appear.
+Use `npm run test:run` for a single test execution suitable for local verification and CI. The `npm test` command starts Vitest in watch mode.
 
 ## Automated Test Files
 
@@ -85,20 +91,37 @@ Coverage:
 
 **Purpose:** Ensures structured intake data is validated before it is used by the application's calculation and recommendation logic.
 
-These tests validate the structured output validation layer; they do not represent live LLM API integration tests.
+### 4. `tests/intake-parser.test.ts`
+
+**Tests: 5**
+
+Tests natural-language workload parsing and extraction.
+
+Coverage:
+
+1. Recognizes GPT-5.4 mini, assigns the OpenAI provider, and extracts request and token quantities.
+2. Recognizes Mistral Large 4 and assigns the Mistral provider.
+3. Recognizes the Anthropic provider when no specific model is provided.
+4. Does not invent a model or provider when neither is specified.
+5. Returns an empty object for an empty workload description.
+
+**Purpose:** Ensures that workload descriptions can be converted into structured information and that the parser avoids inventing unsupported model or provider details.
 
 ## Test Results
 
-Latest observed test execution:
+Latest observed local test execution:
 
 | Test file | Tests | Result |
 |---|---:|---|
 | `cost-engine.test.ts` | 11 | Passed |
 | `recommendations.test.ts` | 13 | Passed |
 | `intake-validation.test.ts` | 4 | Passed |
-| **Total** | **28** | **All passed** |
+| `intake-parser.test.ts` | 5 | Passed |
+| **Total** | **33** | **All passed** |
 
-**Result:** 3 test files passed, with 28 of 28 tests passing.
+**Result:** 4 test files passed, with 33 of 33 tests passing.
+
+The latest reported verification also passed TypeScript type-checking, ESLint, and the Next.js production build.
 
 ## Quality and Reliability
 
@@ -109,16 +132,25 @@ The automated suite checks:
 - Prevention of double-counting optimization savings.
 - Consistency between individual savings components and total savings.
 - Model recommendation validity and ordering.
-- Input validation and rejection of unsupported data.
-- Safe handling of invalid numeric values.
+- Structured workload output validation.
+- Natural-language workload parsing.
+- Rejection of invalid numeric values and unsupported data.
+- Avoidance of unsupported model and provider assumptions.
+
+## Testing Limitations
+
+- The intake parser tests verify deterministic mock parsing, not live LLM extraction.
+- The structured intake validation tests verify schema validation, not successful communication with an external AI provider.
+- Live OpenAI API integration and actual provider billing have not been verified in the current submission.
+- The test suite does not replace production integration testing.
 
 ## Future Test Improvements
 
 Potential additions include:
 
 - Tests for API route error handling.
-- Tests for LLM response parsing and malformed responses.
+- Tests for malformed and unexpected live LLM responses.
 - Tests for pricing data completeness and freshness.
 - Tests for API rate limits and daily spending limits.
 - Integration tests for report creation and persistence.
-
+- Integration tests for Supabase reservation, settlement, and release behavior.
