@@ -1,96 +1,86 @@
+# Build Log — TokenWise LLM Cost Optimizer
 
-# TokenWise — Build Log
+This log records the development work that can be substantiated from the project history. Exact daily working hours were not recorded, so they are marked as unrecorded rather than estimated.
 
-## Project: LLM Cost Intelligence and Optimization
+## Day 1 — 2026-12-18
 
-This document tracks the development of TokenWise, including implementation decisions, testing, and remaining work.
+**Hours worked:** Not recorded
 
----
+**Shipped today:** Initial project planning and work on the LLM cost optimizer assignment.
 
-## 21 December 2026 — Documentation and Quality Checks
+**Learned:** The importance of translating an assignment brief into clear product features and technical requirements.
 
-### Completed
-- Created and updated `README.md`.
-- Documented the application architecture in `ARCHITECTURE.md`.
-- Documented model tiers in `MODEL_TIERS.md`.
-- Documented AI intake prompts in `PROMPTS.md`.
-- Added pricing references and verification notes in `PRICING_SOURCES.md`.
-- Documented the test suite in `TESTS.md`.
-- Added the project retrospective in `RETRO.md`.
-- Reviewed the model recommendation logic and its savings attribution.
-- Added and reviewed automated recommendation tests.
+**Stuck on:** Defining the implementation scope and prioritizing the required features.
 
-### Verification
-- TypeScript type checking: Passed.
-- ESLint: Passed.
-- Vitest: 22 tests passed across 3 test files.
+**Tomorrow:** Continue implementation and establish the core application structure.
 
-### Notes
-- Some model prices still require independent verification.
-- The Vite configuration produced a warning, but it did not prevent the test suite from passing.
+## Day 2 — 2026-12-19
 
----
+**Hours worked:** Not recorded
 
-## Earlier Development — Core Application
+**Shipped today:** Continued work on the application, model pricing data, and cost calculation logic.
 
-### Workload Input
-- Implemented workload entry for LLM cost estimation.
-- Added provider and model selection.
-- Added monthly request volume and token usage inputs.
-- Added task type and quality requirement fields.
-- Added cache and batch eligibility inputs.
-- Implemented persistence of workload data across reloads.
+**Learned:** Model pricing needs to be represented consistently to support meaningful provider and model comparisons.
 
-### Cost Calculation
-- Implemented monthly cost estimation.
-- Added prompt caching and batch processing calculations.
-- Added savings attribution to avoid double-counting.
-- Added validation for workload values.
+**Stuck on:** Keeping pricing information and model identifiers consistent across the application.
 
-### Model Recommendations
-- Implemented model recommendation logic.
-- Added quality-tier filtering.
-- Added monthly cost comparisons.
-- Added savings explanations and recommendation limits.
+**Tomorrow:** Continue improving workload analysis and optimization logic.
 
-### AI Intake
-- Implemented plain-English workload extraction.
-- Added structured output validation.
-- Added a manual fallback for situations where AI intake is unavailable.
-- Added input-length and output-token limits.
+## Day 3 — 2026-12-20
 
-### Results and Lead Capture
-- Implemented optimization results and report presentation.
-- Added lead capture fields for email, role, company, and monthly AI spend.
-- Integrated Supabase for persistence.
-- Integrated Resend for email notifications.
-- Added server-side validation and rate limiting.
+**Hours worked:** Not recorded
 
-### Security and Reliability
-- Kept provider API credentials on the server.
-- Added validation for user-submitted data.
-- Added protection against excessive lead submissions.
-- Added controls for AI intake usage and spending.
+**Shipped today:** No independently verified development milestone is available in the retained project history for this date.
 
----
+**Learned:** Development activity should be documented daily rather than reconstructed from memory.
 
-## Remaining Work
+**Stuck on:** The exact work completed on this date is not recorded.
 
-- [ ] Verify all model prices against official provider documentation.
-- [ ] Confirm model availability and pricing eligibility.
-- [ ] Complete end-to-end application testing.
-- [ ] Verify report sharing and metadata generation.
-- [ ] Test AI intake with a configured API key.
-- [ ] Verify production database and email configuration.
-- [ ] Run Lighthouse performance, accessibility, and best-practices audits.
-- [ ] Complete deployment and production smoke testing.
-- [ ] Set up GitHub Actions CI.
-- [ ] Conduct genuine customer interviews and document findings.
+**Tomorrow:** Continue from the latest verified implementation state.
+
+## Day 4 — 2026-12-21
+
+**Hours worked:** Not recorded
+
+**Shipped today:** Continued project development and documentation work. Earlier quality checks reported 22 passing tests.
+
+**Learned:** Automated testing and clear project documentation are important for demonstrating engineering quality.
+
+**Stuck on:** Completing the required documentation and verifying the application against the assignment checklist.
+
+**Tomorrow:** Continue testing, deployment verification, and documentation updates.
+
+## Day 5 — 2026-12-22
+
+**Hours worked:** Not recorded
+
+**Shipped today:** Improved homepage accessibility, verified database-backed daily reservation and hourly rate-limit behavior, tested API input validation and mock intake, and pushed the accessibility update to GitHub.
+
+**Learned:** Database-level controls and endpoint validation need independent tests. Mock mode is useful for demonstrating functionality without paid API usage.
+
+**Stuck on:** Live provider execution could not be verified without API credits.
+
+**Tomorrow:** Verify the deployed application, report sharing, social metadata, and Lighthouse results.
+
+## Day 6 — 2026-12-23
+
+**Hours worked:** Not recorded
+
+**Shipped today:** Reviewed the deployed application and public report sharing. Verified dynamic report preview metadata and mobile Lighthouse scores of Performance 93, Accessibility 100, Best Practices 100, and SEO 100. Reviewed project documentation against the assignment requirements.
+
+**Learned:** Deployment verification, accessibility, performance, and accurate technical documentation are important parts of delivering a complete product.
+
+**Stuck on:** Final documentation gaps remain, including screenshots, a demo video, and personal retrospective details. Live provider billing remains unverified.
+
+**Tomorrow:** Complete the remaining documentation, add genuine screenshots and a demo video, and perform a final submission review.
 
 ---
 
-## Development Notes
+## Verification Notes
 
-This log records the work completed or reported during development. Remaining tasks must be marked complete only after they have been implemented and verified.
-
-No production deployment, customer interview, benchmark result, or Lighthouse score is claimed unless independently verified.
+- The latest reported local checks passed: TypeScript, ESLint, 28 Vitest tests, and production build.
+- The deployed application and public report sharing were verified.
+- The database daily reservation and hourly rate-limit tests passed.
+- Mock intake was tested without a live AI provider call.
+- Exact daily working hours were not retained and have not been invented.
+- The development history available in Git contains commits on December 19 and December 22. This log also uses retained project activity from the conversation; it does not imply that every day's work is represented by a Git commit.

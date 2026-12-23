@@ -1,164 +1,124 @@
+# TESTS.md
 
-# TokenWise — Testing Documentation
+## Overview
 
-**Last verified:** 2026-12-21  
-**Testing framework:** Vitest 4.1.12
+TokenWise uses **Vitest** for automated testing. The test suite currently contains 28 tests across three test files.
 
-## 1. Testing Objectives
+The tests cover cost calculations, optimization recommendations, and validation of structured AI intake output.
 
-The purpose of the TokenWise test suite is to verify:
+## Test Environment
 
-- Correct monthly cost calculations.
-- Correct application of caching and batch discounts.
-- Accurate savings attribution.
-- Recommendation eligibility and ranking.
-- Workload input validation.
-- Handling of invalid or unavailable data.
+- **Test framework:** Vitest
+- **Language:** TypeScript
+- **Command:** `npm test`
 
-The cost engine and recommendation engine must produce deterministic results for identical inputs and pricing data.
+### How to Run
 
-## 2. Testing Tools
-
-| Tool | Purpose |
-|---|---|
-| Vitest | Automated unit testing |
-| TypeScript | Static type checking |
-| ESLint | Code quality and lint checks |
-| Zod | Runtime input validation |
-
-## 3. Test Files
-
-### 3.1 Cost Engine Tests
-
-**File:** `tests/cost-engine.test.ts`
-
-Total tests: 11
-
-Coverage includes:
-- Monthly token cost calculation.
-- Input and output cost separation.
-- Cached-input cost calculation.
-- Batch discount calculation.
-- Combined optimization calculations.
-- Validation of invalid workload values.
-- Savings calculation behavior.
-
-### 3.2 Intake Validation Tests
-
-**File:** `tests/intake-validation.test.ts`
-
-Total tests: 4
-
-Coverage includes:
-- Valid workload data.
-- Invalid workload data.
-- Schema validation.
-- Rejection of unsupported or invalid values.
-
-### 3.3 Recommendation Tests
-
-**File:** `tests/recommendations.test.ts`
-
-Total tests: 7
-
-Coverage includes:
-- Positive monthly savings.
-- Reconciliation of savings components.
-- Exclusion of recommendations that do not reduce total cost.
-- Zero batch savings when batch eligibility is zero.
-- Maximum recommendation count.
-- Recommendation sorting by monthly cost.
-- Handling of an unavailable current model.
-
-## 4. Test Execution
-
-Run the following commands from the project root.
-
-### TypeScript check
+Run the following command from the project root:
 
 ```bash
-npm run typecheck
+npm test
 ```
 
-Expected result: no TypeScript errors.
+Vitest currently runs in watch mode. Press `q` to exit after the test results appear.
 
-### Lint check
+## Automated Test Files
 
-```bash
-npm run lint
-```
+### 1. `tests/cost-engine.test.ts`
 
-Expected result: no ESLint errors.
+**Tests: 11**
 
-### Automated tests
+Tests the deterministic cost calculation and savings engine.
 
-```bash
-npm run test:run
-```
+Coverage:
 
-Expected result: all test files and test cases pass.
+1. Calculates normal monthly input and output token costs.
+2. Calculates prompt caching savings correctly.
+3. Applies batch discounts only to eligible traffic.
+4. Verifies caching and batch savings are not double-counted.
+5. Rejects invalid workload percentages.
+6. Rejects unavailable model pricing.
+7. Calculates monthly and annual savings correctly.
+8. Handles zero requests without producing costs.
+9. Rejects negative token usage.
+10. Rejects non-integer request and token counts.
+11. Rejects token usage exceeding the safe integer range.
 
-## 5. Latest Verified Results
+**Purpose:** Ensures that cost calculations are mathematically consistent and that invalid workload or pricing inputs are rejected.
 
-The following results were observed in the local development environment on December 21, 2026.
+### 2. `tests/recommendations.test.ts`
 
-| Check | Result |
-|---|---|
-| TypeScript | Passed |
-| ESLint | Passed |
-| Cost engine tests | 11 passed |
-| Intake validation tests | 4 passed |
-| Recommendation tests | 7 passed |
-| Total test files | 3 passed |
-| Total test cases | 22 passed |
+**Tests: 13**
 
-### Test summary
+Tests the model recommendation and optimization logic.
 
-```text
-Test Files  3 passed (3)
-Tests       22 passed (22)
-```
+Coverage:
 
-The Vite configuration displayed a warning concerning native configuration loading and ESM syntax in `vitest.config.ts`. This warning did not prevent the tests from passing.
+1. Returns recommendations with positive monthly savings.
+2. Reconciles optimization savings components with total monthly savings.
+3. Does not recommend a model that fails to reduce total cost.
+4. Returns zero batch savings when batch eligibility is zero.
+5. Limits recommendations to a maximum of three.
+6. Sorts recommendations by monthly cost in ascending order.
+7. Returns no recommendations when the current model is unavailable.
+8. Recommends only models supporting the selected chat task.
+9. Recommends only models supporting code generation.
+10. Preserves recommendations when no task is selected.
+11. Returns valid optimization strategies.
+12. Calculates committed-capacity savings when enabled.
+13. Supports a custom routing percentage.
 
-## 6. Important Test Limitations
+**Purpose:** Ensures recommendations are relevant, cost-effective, correctly ranked, and consistent in their savings breakdown.
 
-Passing unit tests does not establish that the complete application is production-ready.
+### 3. `tests/intake-validation.test.ts`
 
-Additional testing is required for:
+**Tests: 4**
 
-- Real provider pricing accuracy.
-- Current model availability.
-- Provider-specific cache billing.
-- Time-dependent pricing.
-- AI intake behavior with a live API key.
-- Supabase persistence and access control.
-- Resend email delivery.
-- Public report redaction.
-- API rate limiting under concurrent requests.
-- Browser compatibility and responsive layouts.
-- Accessibility and performance.
-- Production deployment.
+Tests validation of structured workload data produced by the AI intake process.
 
-## 7. Future Testing Improvements
+Coverage:
 
-1. Add integration tests for API endpoints.
-2. Add tests for AI intake timeout and malformed responses.
-3. Add tests for daily AI spending limits.
-4. Add tests for report privacy and public access.
-5. Add tests for lead submission rate limiting.
-6. Add end-to-end browser tests.
-7. Add CI execution on every pull request.
-8. Add performance and accessibility testing.
+1. Accepts valid structured workload output.
+2. Accepts multiple valid workloads.
+3. Rejects invalid workload values and unsupported fields.
+4. Rejects an empty workload list.
 
-## 8. Quality Assurance Policy
+**Purpose:** Ensures structured intake data is validated before it is used by the application's calculation and recommendation logic.
 
-A code change should not be considered verified until:
+These tests validate the structured output validation layer; they do not represent live LLM API integration tests.
 
-1. TypeScript checks pass.
-2. ESLint checks pass.
-3. Automated tests pass.
-4. Relevant integration behavior is tested.
-5. Pricing changes are checked against official provider documentation.
+## Test Results
 
-Test results must reflect actual execution. Do not report planned or unexecuted tests as passed.
+Latest observed test execution:
+
+| Test file | Tests | Result |
+|---|---:|---|
+| `cost-engine.test.ts` | 11 | Passed |
+| `recommendations.test.ts` | 13 | Passed |
+| `intake-validation.test.ts` | 4 | Passed |
+| **Total** | **28** | **All passed** |
+
+**Result:** 3 test files passed, with 28 of 28 tests passing.
+
+## Quality and Reliability
+
+The automated suite checks:
+
+- Correct token-based cost calculations.
+- Prompt caching and batch discount calculations.
+- Prevention of double-counting optimization savings.
+- Consistency between individual savings components and total savings.
+- Model recommendation validity and ordering.
+- Input validation and rejection of unsupported data.
+- Safe handling of invalid numeric values.
+
+## Future Test Improvements
+
+Potential additions include:
+
+- Tests for API route error handling.
+- Tests for LLM response parsing and malformed responses.
+- Tests for pricing data completeness and freshness.
+- Tests for API rate limits and daily spending limits.
+- Integration tests for report creation and persistence.
+

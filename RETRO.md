@@ -1,102 +1,82 @@
+# RETRO.md
+# TokenWise – LLM Cost Optimizer
 
-# Project Retrospective — TokenWise
+## 1. The hardest bug I hit, and how I found it
 
-## 1. Project Overview
+One of the most challenging parts of building this project was ensuring that the cost calculation engine produced reliable and consistent results across different AI providers, models, and workload configurations.
 
-TokenWise is an LLM cost intelligence application designed to help teams understand their current language-model spending and identify potential cost optimizations.
+Initially, I focused on connecting workload inputs with model pricing and calculating estimated monthly costs. However, I had to account for different pricing structures, including input tokens, output tokens, cached input tokens, batch discounts, and workload-level settings. The challenge was ensuring that multiple optimization options did not incorrectly reduce the estimated cost more than once.
 
-The project focuses on workload-based cost estimation, model recommendations, prompt caching, batch processing, and routing workloads to more cost-effective models.
+I approached this by separating pricing data from the calculation logic. I introduced structured pricing definitions for supported providers and created a deterministic cost engine to calculate the baseline cost and optimized cost independently. I also added validation for request counts, token quantities, caching percentages, and batch percentages.
 
-The objective is to provide transparent, explainable recommendations rather than simply suggesting the cheapest available model.
+Another integration challenge was testing the AI intake functionality. Mock AI responses worked successfully, but live API testing was blocked because the API account had insufficient billing credit. I kept the calculation engine independent of the live AI service so that the core application could still be tested.
 
-## 2. Key Technical Decisions
+I verified the implementation through TypeScript checks, linting, production builds, and automated tests. The final test run passed all 28 tests. This experience taught me that financial calculations should be predictable, independently testable, and not dependent on an LLM generating correct arithmetic.
 
-### Deterministic Cost Engine
+## 2. A decision I reversed during the week, and what changed my mind
 
-Cost calculations are handled by application code instead of an LLM. This makes calculations reproducible, testable, and easier to audit.
+One important architectural decision I reconsidered was how much responsibility to give the LLM in the cost optimization process.
 
-### Separate AI Intake and Cost Calculation
+My initial approach was to use AI for understanding workload descriptions and assisting with recommendations. As development progressed, I realized that allowing an LLM to determine actual token costs or calculate savings would introduce unnecessary uncertainty. LLM responses can vary, and even a small numerical error could make the financial recommendations misleading.
 
-The AI intake feature converts plain-English descriptions into structured workload information. The application validates the extracted data before passing it to the cost engine.
+I therefore moved toward a separation-of-responsibilities architecture. The LLM is used to interpret natural-language workload descriptions and help structure the input. The deterministic calculation engine handles pricing, baseline costs, optimization scenarios, and savings calculations. A separate recommendation layer evaluates workload requirements and identifies suitable models based on quality and cost considerations.
 
-### Schema Validation
+I also retained a fallback approach for situations where AI intake is unavailable or returns invalid information. This allows users to continue using the core functionality without depending entirely on an external API.
 
-Zod is used to validate workload inputs and AI-generated structured output. Invalid or incomplete data should not be used for cost calculations.
+The change made the application easier to test, debug, and maintain. More importantly, it improved trust in the financial results. I learned that AI should be used where language understanding adds value, while deterministic logic should handle calculations that require accuracy.
 
-### Savings Attribution
+## 3. How my intake prompt evolved
 
-Optimization savings are separated into individual components:
+The intake experience was an important part of TokenWise because users should be able to describe their AI workloads in ordinary language instead of manually understanding every technical pricing parameter.
 
-- Model switching
-- Prompt caching
-- Batch processing
+My early approach focused on extracting basic information such as the workload name, provider, model, request volume, and token usage. However, a simple description could omit important information or combine several requirements in one sentence.
 
-The calculation order is designed to prevent the same savings from being counted more than once.
+For example, consider this input:
 
-### Pricing Transparency
+> We run a customer support chatbot with around 40,000 requests every month, approximately 2,000 input tokens and 500 output tokens per request. We use OpenAI, and around 60% of the input traffic may be cached. We are also interested in batch processing where applicable.
 
-Model pricing is maintained separately from calculation logic. Pricing information needs an official provider source and verification date before being treated as confirmed.
+An intake system that only extracts the provider and request count would miss important optimization parameters. I therefore refined the intake approach to identify workload characteristics and map them into structured fields.
 
-## 3. Challenges Encountered
+The structured output needs to capture provider, model, requests, input tokens, output tokens, task category, quality requirements, cache percentage, and batch percentage. I also emphasized validation rather than blindly trusting generated values.
 
-### Provider Pricing Changes
+The application uses fallback handling when AI-generated intake is unavailable or unsuitable, allowing users to correct their workload information. This evolution taught me that a good prompt is not simply about obtaining a fluent response. It must produce consistent, structured, and verifiable information that downstream application logic can safely consume.
 
-Model pricing can change, and providers use different pricing structures. Some models also have conditional pricing.
+## 4. How I used AI coding tools
 
-**Lesson:** Pricing should be verified against official provider documentation. Unverified prices must not be presented as confirmed.
+I used ChatGPT as an AI-assisted development and problem-solving tool throughout the TokenWise project. I used it to understand technical concepts, discuss application architecture, review implementation approaches, troubleshoot errors, and improve parts of the React, Next.js, and TypeScript codebase.
 
-### Model Quality Comparison
+AI assistance was particularly useful when working on the pricing model, deterministic cost calculations, model recommendation logic, input validation, and application documentation. Instead of blindly accepting generated code, I reviewed the suggested changes and checked whether they matched the existing project structure and requirements.
 
-A smaller model is not automatically suitable for every task. Model recommendations depend on task requirements and quality expectations.
+One important lesson was that AI-generated code should never be treated as automatically correct. For example, a proposed calculation can appear reasonable while overlooking interactions between caching, batch processing, and other optimization levers. I treated these calculations as something that needed independent verification rather than relying on an explanation from an AI assistant.
 
-**Lesson:** Model tiers are useful as an initial heuristic, but recommendations should eventually be supported by task-specific benchmark evidence.
+I also did not trust AI-generated pricing information without checking official provider documentation. Model names, pricing structures, and cached-token rates can change, so these details need independent verification.
 
-### Avoiding Double-Counting
+I used the TypeScript compiler, ESLint, production build, and automated test suite to validate the implementation. The final verification showed successful type-checking, linting, and production compilation, with 28 out of 28 tests passing.
 
-Caching and batch discounts can overlap if applied incorrectly.
+My main takeaway is that AI coding tools accelerate development, but the developer remains responsible for architecture, technical decisions, security, and correctness.
 
-**Lesson:** Each optimization must be calculated in a defined order, with savings attributed separately.
+## 5. Self-rating
 
-### AI Intake Reliability
+I evaluated myself across five areas based on the work completed, the technical challenges encountered, and the quality of the final implementation.
 
-AI-generated workload extraction can be incomplete or invalid. API availability and configuration can also affect the feature.
+**Discipline – 8/10**
 
-**Lesson:** The application needs schema validation and a manual fallback so users can still enter workloads without AI assistance.
+I maintained focus throughout the development process and worked across implementation, testing, debugging, and documentation. I could improve further by maintaining more consistent daily progress records and allocating time more systematically.
 
-## 4. What Worked
+**Code Quality – 8/10**
 
-- TypeScript type checking completed successfully.
-- ESLint completed successfully.
-- Automated tests passed across three test files.
-- The current test suite contains 22 passing tests.
-- Cost-engine calculations have dedicated test coverage.
-- Recommendation logic has dedicated test coverage.
-- Intake validation has dedicated test coverage.
+I separated pricing definitions, calculation logic, and recommendation logic rather than combining everything into one component. I also used TypeScript, input validation, and automated testing. Further improvements could include more extensive integration testing and production monitoring.
 
-**Verification date:** 21 December 2026.
+**Design Sense – 8/10**
 
-These results represent local development checks, not production deployment or external performance validation.
+I focused on building a professional, responsive interface with a consistent dark visual theme, understandable workload inputs, cost comparison sections, and clear optimization insights. I would continue improving accessibility and usability through additional real-user feedback.
 
-## 5. Current Limitations
+**Problem-Solving – 9/10**
 
-- Not every model's pricing has been independently verified against current official provider documentation.
-- Model quality tiers are heuristic and are not a substitute for independent benchmarks.
-- AI intake requires a configured API key; manual workload entry remains the fallback.
-- Production reliability, load handling, and real-world cost savings have not yet been established.
-- Lighthouse performance and accessibility scores have not yet been verified.
-- Customer interviews and user-research findings have not yet been documented.
+I worked through challenges involving pricing structures, calculation accuracy, workload validation, AI integration, and application behavior. I also learned to isolate problems and verify solutions instead of assuming that the first implementation was correct.
 
-## 6. What I Would Improve Next
+**Product Thinking – 9/10**
 
-1. Verify every supported model's pricing against official provider sources.
-2. Add pricing verification dates and a process for updating stale prices.
-3. Introduce benchmark-backed model recommendations for each task category.
-4. Expand tests for API failures, pricing edge cases, and overlapping optimization scenarios.
-5. Complete end-to-end testing of the full user journey.
-6. Run Lighthouse audits and address performance and accessibility issues.
-7. Conduct genuine user interviews and use the findings to improve the product.
-8. Validate the application under realistic workloads before making production claims.
+I approached TokenWise as a product rather than just a technical assignment. I considered the target user, the problem of increasing LLM expenditure, optimization opportunities, report sharing, cost safety, and how the application could communicate actionable recommendations.
 
-## 7. Key Takeaway
-
-The most important lesson from building TokenWise is that cost optimization must be explainable and reliable. A useful recommendation should show not only how much money a user could save, but also which assumptions, pricing data, and optimization steps produced that estimate.
+Overall, I would rate my performance positively while recognizing that there is room for improvement. Building TokenWise strengthened my understanding of full-stack development, AI integration, software testing, and translating a business problem into a working product.

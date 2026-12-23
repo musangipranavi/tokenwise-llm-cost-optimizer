@@ -1,295 +1,140 @@
+# TokenWise — LLM Cost Optimizer
 
-# TokenWise — LLM Cost Intelligence & Optimization
+TokenWise is an LLM cost intelligence tool that helps developers and teams estimate monthly AI usage costs, compare model pricing, and identify cost-saving opportunities. It provides workload-based cost analysis, model recommendations, optimization estimates, and shareable reports.
 
-TokenWise is an LLM cost intelligence application designed to help teams understand, analyze, and optimize their monthly AI spending.
+**Live application:** https://tokenwise-llm-cost-optimizer-tau.vercel.app  
+**GitHub repository:** https://github.com/musangipranavi/tokenwise-llm-cost-optimizer
 
-It allows users to describe their AI workloads, estimate current model expenses, compare eligible alternatives, and identify potential savings through model switching, prompt caching, and batch processing.
+## Features
 
-## 1. Problem Statement
+- **Workload analysis:** Estimate costs from request volume and token usage.
+- **Multi-provider pricing:** Compare models across OpenAI, Anthropic, Google, Mistral, DeepSeek, and Groq.
+- **Cost optimization:** Estimate potential savings through model selection, caching, and batch processing.
+- **Model recommendations:** Recommend suitable models based on workload requirements.
+- **Interactive dashboard:** View cost breakdowns and optimization results.
+- **Shareable reports:** Generate public reports with private lead information excluded.
+- **Dynamic social previews:** Generate report-specific Open Graph images and Twitter/X card metadata.
+- **Abuse protection:** Validate request sizes, rate-limit endpoints, and use database-backed AI intake budget reservations.
 
-Organizations increasingly integrate large language models into their applications. However, choosing models, managing token consumption, and understanding provider-specific pricing can become difficult as usage scales.
+## Screenshots and Demo
 
-Teams may continue using expensive models for simple tasks, overlook prompt caching opportunities, or lack visibility into their monthly AI spending.
+Add at least three actual screenshots before submission:
 
-TokenWise addresses this problem by providing a structured way to estimate workload costs and identify potential optimization opportunities.
-
-## 2. Solution
-
-TokenWise provides:
-
-- Multi-provider workload configuration.
-- Natural-language AI workload intake.
-- Deterministic monthly cost calculations.
-- Model cost comparisons.
-- Prompt caching and batch optimization estimates.
-- Model recommendations based on configured quality requirements.
-- Shareable optimization reports.
-- Lead capture for interested businesses.
-
-## 3. Supported Providers
-
-The application catalog includes:
-
-| Provider | Model family examples |
+| Screenshot | File to add |
 |---|---|
-| OpenAI | GPT |
-| Anthropic | Claude |
-| Google | Gemini |
-| Mistral | Mistral and Ministral |
-| DeepSeek | DeepSeek |
-| Groq | Hosted open-weight models |
+| Homepage and workload input | `docs/screenshots/homepage.png` |
+| Cost analysis and recommendations | `docs/screenshots/results.png` |
+| Public shareable report | `docs/screenshots/shareable-report.png` |
 
-Model availability and pricing depend on the provider's current API documentation. Unverified models must not be treated as confirmed recommendations.
+**Demo video:** Add your recorded demonstration link here.
 
-## 4. Core Features
+## Technology Stack
 
-### Workload Configuration
+- Next.js 16
+- React
+- TypeScript
+- Tailwind CSS
+- Supabase
+- OpenAI API integration
+- Zod
+- Vitest
+- Vercel
 
-Users can configure workloads using:
-- Workload name.
-- Provider.
-- Current model.
-- Monthly request volume.
-- Average input tokens.
-- Average output tokens.
-- Quality requirement.
-- Repeated prompt prefix percentage.
-- Batch-eligible traffic percentage.
-
-### AI Intake
-
-Users can describe their AI usage in plain English.
-
-The intake endpoint attempts to convert the description into structured workload data.
-
-Extracted values must be validated and reviewed by the user before cost calculation.
-
-Manual entry remains available when AI intake is unavailable.
-
-### Cost Engine
-
-The deterministic cost engine calculates:
-- Monthly input token cost.
-- Monthly output token cost.
-- Cached input cost, when supported.
-- Batch processing savings, when supported.
-- Total estimated monthly cost.
-
-### Model Recommendations
-
-The recommendation engine evaluates eligible models based on:
-- Available pricing.
-- Model tier.
-- User-selected quality requirement.
-- Estimated monthly cost.
-
-It returns up to three cost-saving alternatives.
-
-A lower estimated price does not guarantee equivalent output quality.
-
-### Optimization Breakdown
-
-The application separates estimated savings into:
-- Model switching.
-- Prompt caching.
-- Batch processing.
-
-The components must reconcile with the total estimated savings without double-counting.
-
-### Reports and Lead Capture
-
-Users can save and share optimization reports.
-
-Lead information can include:
-- Email.
-- Company.
-- Role.
-- Monthly AI spending range.
-
-Private lead information must not be exposed in public report URLs.
-
-## 5. Technology Stack
-
-| Technology | Purpose |
-|---|---|
-| Next.js 16 | Application framework |
-| React 19 | User interface |
-| TypeScript | Type safety |
-| Tailwind CSS | Styling |
-| Zod | Input validation |
-| Vitest | Automated testing |
-| Supabase | Database and persistence |
-| OpenAI API | Natural-language intake |
-| Resend | Email delivery |
-
-## 6. Project Structure
-
-```text
-tokenwise/
-├── app/
-│   ├── page.tsx
-│   ├── results/
-│   │   └── page.tsx
-│   ├── api/
-│   │   ├── intake/
-│   │   ├── reports/
-│   │   └── leads/
-│   └── reports/
-│       └── [id]/
-├── lib/
-│   ├── model-pricing.ts
-│   ├── cost-engine.ts
-│   ├── recommendations.ts
-│   ├── intake-parser.ts
-│   ├── intake-validation.ts
-│   └── supabase.ts
-├── tests/
-│   ├── cost-engine.test.ts
-│   ├── intake-validation.test.ts
-│   └── recommendations.test.ts
-├── ARCHITECTURE.md
-├── MODEL_TIERS.md
-├── PRICING_SOURCES.md
-├── PROMPTS.md
-└── README.md
-```
-
-## 7. Installation
+## Getting Started
 
 ### Prerequisites
 
-- Node.js
+- Node.js (LTS)
 - npm
-- Supabase project, if using persistent reports and leads
-- API credentials for optional integrations
+- A Supabase project for database-backed functionality
 
-### Clone the repository
-
-```bash
-git clone <your-github-repository-url>
-cd tokenwise
-```
-
-### Install dependencies
+### Installation
 
 ```bash
+git clone https://github.com/musangipranavi/tokenwise-llm-cost-optimizer.git
+cd tokenwise-llm-cost-optimizer
 npm install
 ```
 
-### Configure environment variables
+### Environment Variables
 
 Create a `.env.local` file in the project root.
 
 ```env
 NEXT_PUBLIC_SUPABASE_URL=
 NEXT_PUBLIC_SUPABASE_ANON_KEY=
-SUPABASE_SECRET_KEY=
-
-NEXT_PUBLIC_SITE_URL=http://localhost:3002
+SUPABASE_SERVICE_ROLE_KEY=
 
 OPENAI_API_KEY=
+OPENAI_MODEL=gpt-5.4-mini
+OPENAI_BASE_URL=https://api.openai.com/v1
 
-RESEND_API_KEY=
-RESEND_FROM_EMAIL=
+AI_INTAKE_MODE=mock
 ```
 
-Use your own credentials. Never commit `.env.local` or expose server-side secrets in browser code.
+Use `AI_INTAKE_MODE=mock` for the demonstration mode. It returns a deterministic sample workload without calling a live AI provider.
 
-### Start the development server
+For live AI intake, configure a valid provider API key and set the mode according to the application's live configuration. Never commit `.env.local` or expose service-role keys in client-side code.
+
+### Run Locally
 
 ```bash
-npm run dev -- --webpack --port 3002
+npm run dev
 ```
 
-Open:
+Open http://localhost:3000.
 
-http://localhost:3002
+### Quality Checks
 
-## 8. Available Commands
+```bash
+npm run typecheck
+npm run lint
+npm run test:run
+npm run build
+```
 
-| Command | Purpose |
-|---|---|
-| `npm run dev` | Start development server |
-| `npm run build` | Build the application |
-| `npm run start` | Start production server |
-| `npm run lint` | Run ESLint |
-| `npm run typecheck` | Run TypeScript checks |
-| `npm run test:run` | Run automated tests |
-| `npm run test` | Run tests in watch mode |
+Latest locally reported checks:
 
-## 9. Testing
+- TypeScript: passed
+- ESLint: passed
+- Vitest: 28 tests passed across 3 files
+- Production build: passed
 
-The current automated test suite contains three test groups:
+## Security and Cost Controls
 
-| Test file | Focus |
-|---|---|
-| `cost-engine.test.ts` | Cost calculations |
-| `recommendations.test.ts` | Recommendation logic and savings |
-| `intake-validation.test.ts` | Workload input validation |
+The application includes request validation, maximum input and body-size limits, IP-based hourly rate limiting, and database-backed daily reservation controls for live AI intake.
 
-Latest verified local test result:
+The configured daily reservation ceiling is $5. The database reservation and hourly rate-limit checks were tested successfully. The current live implementation reserves a fixed amount per request and rejects settlement above that reservation. Therefore, this is a reservation-level safeguard, not a guarantee that actual third-party provider billing can never exceed $5. Live provider billing behavior has not been verified with a paid API call.
 
-- TypeScript: Passed
-- ESLint: Passed
-- Test files: 3 passed
-- Tests: 22 passed
+Mock mode does not call the provider and does not exercise the live AI reservation flow.
 
-These results represent the local checks run on December 21, 2026. They do not establish production readiness.
+## Architecture and Engineering Decisions
 
-## 10. Security
+1. **Next.js:** Chosen to keep the user interface and server-side API routes in one application.
+2. **TypeScript:** Used to improve type safety across workload, pricing, and report data.
+3. **Supabase:** Used for persistent report storage and database-backed rate-limit and reservation operations.
+4. **Mock AI mode:** Added so the intake workflow can be demonstrated without incurring provider API charges.
+5. **Server-side validation:** Used to reject invalid or oversized requests before processing.
 
-TokenWise follows these security principles:
+## Deployment
 
-- Keep API secrets server-side.
-- Validate all incoming data.
-- Apply request rate limits.
-- Enforce AI usage spending limits.
-- Protect database operations.
-- Avoid exposing private lead information.
-- Use safe error handling.
-- Treat AI-generated output as untrusted until validated.
+- **Production application:** https://tokenwise-llm-cost-optimizer-tau.vercel.app
+- **Source code:** https://github.com/musangipranavi/tokenwise-llm-cost-optimizer
 
-## 11. Documentation
+The application is deployed on Vercel.
 
-| File | Description |
-|---|---|
-| `ARCHITECTURE.md` | System architecture |
-| `MODEL_TIERS.md` | Model tier definitions |
-| `PRICING_SOURCES.md` | Provider pricing references |
-| `PROMPTS.md` | AI intake prompts |
-| `BUILD_LOG.md` | Development progress |
-| `TESTS.md` | Test coverage and results |
-| `RETRO.md` | Project retrospective |
+## Project Documentation
 
-## 12. Limitations
+- `ARCHITECTURE.md` — System design, data flow, and scaling considerations.
+- `BUILD_LOG.md` — Development activity and progress.
+- `RETRO.md` — Engineering retrospective.
+- `TESTS.md` — Automated test inventory and execution instructions.
+- `PRICING_SOURCES.md` — Model pricing references and checked dates.
+- `MODEL_TIERS.md` — Model quality tiers and recommendation rationale.
+- `PROMPTS.md` — AI intake prompts and output schema.
+- `GTM.md` — Go-to-market strategy.
+- `UNIT_ECONOMICS.md` — Business and unit economics assumptions.
 
-TokenWise provides estimates based on configured model prices and workload assumptions.
+## Status
 
-Results may differ from actual provider invoices due to:
-- Pricing changes.
-- Context-length tiers.
-- Cache-write charges.
-- Regional differences.
-- Batch eligibility.
-- Time-dependent pricing.
-- Tool calls and additional billable features.
-
-Model recommendations are cost-oriented suggestions, not guarantees of equivalent quality.
-
-## 13. Future Scope
-
-- Benchmark-backed model quality comparisons.
-- Task-aware model routing.
-- Provider-specific caching support.
-- Time-dependent pricing calculations.
-- Automated model availability checks.
-- Advanced analytics and cost monitoring.
-- Production monitoring and observability.
-
-## 14. Project Objective
-
-The objective of TokenWise is to make LLM spending more transparent and actionable by combining workload analysis, deterministic cost estimation, and explainable optimization recommendations.
-
----
-
-**TokenWise — Understand your AI costs. Optimize your AI spend.**
+The application is deployed, and the reported local quality checks and mobile Lighthouse audit passed. Live provider billing and paid API execution remain unverified. Screenshots and a demonstration video must be added before final submission.
