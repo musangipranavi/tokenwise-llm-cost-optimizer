@@ -2,7 +2,7 @@
 
 TokenWise is an LLM cost intelligence tool that helps developers and teams estimate monthly AI usage costs, compare model pricing, and identify cost-saving opportunities. It provides workload-based cost analysis, model recommendations, optimization estimates, and shareable reports.
 
-**Live application:** https://tokenwise-llm-cost-optimizer-tau.vercel.app  
+**Production application:** https://tokenwise-llm-cost-optimizer-tau.vercel.app  
 **GitHub repository:** https://github.com/musangipranavi/tokenwise-llm-cost-optimizer
 
 ## Features
@@ -15,18 +15,21 @@ TokenWise is an LLM cost intelligence tool that helps developers and teams estim
 - **Shareable reports:** Generate public reports with private lead information excluded.
 - **Dynamic social previews:** Generate report-specific Open Graph images and Twitter/X card metadata.
 - **Abuse protection:** Validate request sizes, rate-limit endpoints, and use database-backed AI intake budget reservations.
+- **Natural-language intake:** Convert workload descriptions into structured workload inputs.
 
 ## Screenshots and Demo
 
-Add at least three actual screenshots before submission:
+Add genuine screenshots of the running application before submission.
 
-| Screenshot | File to add |
+Suggested screenshots:
+
+| Screenshot | Suggested file |
 |---|---|
 | Homepage and workload input | `docs/screenshots/homepage.png` |
 | Cost analysis and recommendations | `docs/screenshots/results.png` |
 | Public shareable report | `docs/screenshots/shareable-report.png` |
 
-**Demo video:** Add your recorded demonstration link here.
+**Demo video:** Add a link to your recorded application walkthrough if available.
 
 ## Technology Stack
 
@@ -63,18 +66,20 @@ Create a `.env.local` file in the project root.
 ```env
 NEXT_PUBLIC_SUPABASE_URL=
 NEXT_PUBLIC_SUPABASE_ANON_KEY=
-SUPABASE_SERVICE_ROLE_KEY=
+SUPABASE_SECRET_KEY=
 
 OPENAI_API_KEY=
-OPENAI_MODEL=gpt-5.4-mini
+OPENAI_MODEL=gpt-4o-mini
 OPENAI_BASE_URL=https://api.openai.com/v1
 
 AI_INTAKE_MODE=mock
 ```
 
-Use `AI_INTAKE_MODE=mock` for the demonstration mode. It returns a deterministic sample workload without calling a live AI provider.
+Use `AI_INTAKE_MODE=mock` for demonstration mode. It uses deterministic mock parsing without making a live AI provider request.
 
-For live AI intake, configure a valid provider API key and set the mode according to the application's live configuration. Never commit `.env.local` or expose service-role keys in client-side code.
+For live AI intake, configure a valid provider API key and set the mode to the live configuration supported by the application.
+
+Never commit `.env.local` or expose server-side secret keys in client-side code.
 
 ### Run Locally
 
@@ -86,6 +91,8 @@ Open http://localhost:3000.
 
 ### Quality Checks
 
+Run the following commands:
+
 ```bash
 npm run typecheck
 npm run lint
@@ -93,35 +100,40 @@ npm run test:run
 npm run build
 ```
 
-Latest locally reported checks:
+Latest reported local verification:
 
-- TypeScript: passed
+- TypeScript type-checking: passed
 - ESLint: passed
-- Vitest: 28 tests passed across 3 files
-- Production build: passed
+- Vitest: **33 tests passed across 4 files**
+- Next.js production build: passed
 
 ## Security and Cost Controls
 
 The application includes request validation, maximum input and body-size limits, IP-based hourly rate limiting, and database-backed daily reservation controls for live AI intake.
 
-The configured daily reservation ceiling is $5. The database reservation and hourly rate-limit checks were tested successfully. The current live implementation reserves a fixed amount per request and rejects settlement above that reservation. Therefore, this is a reservation-level safeguard, not a guarantee that actual third-party provider billing can never exceed $5. Live provider billing behavior has not been verified with a paid API call.
+The configured daily reservation ceiling is $5. The database reservation and hourly rate-limit mechanisms were reviewed and tested at the database level.
+
+The live implementation reserves a fixed amount per request and rejects settlement above that reservation. Consequently, the reservation mechanism is a budget-control safeguard, not a guarantee that actual third-party provider billing can never exceed $5.
+
+Live provider execution and paid API billing have not been verified in the current test environment.
 
 Mock mode does not call the provider and does not exercise the live AI reservation flow.
 
 ## Architecture and Engineering Decisions
 
-1. **Next.js:** Chosen to keep the user interface and server-side API routes in one application.
-2. **TypeScript:** Used to improve type safety across workload, pricing, and report data.
-3. **Supabase:** Used for persistent report storage and database-backed rate-limit and reservation operations.
-4. **Mock AI mode:** Added so the intake workflow can be demonstrated without incurring provider API charges.
-5. **Server-side validation:** Used to reject invalid or oversized requests before processing.
+1. **Next.js:** Keeps the user interface and server-side API routes within one application.
+2. **TypeScript:** Improves type safety across workload, pricing, and report data.
+3. **Supabase:** Provides persistent report storage and database-backed rate-limit and reservation operations.
+4. **Mock AI mode:** Allows the intake workflow to be demonstrated without incurring provider API charges.
+5. **Server-side validation:** Rejects invalid or oversized requests before processing.
+6. **Deterministic cost engine:** Keeps financial calculations separate from AI-generated intake output.
 
 ## Deployment
 
 - **Production application:** https://tokenwise-llm-cost-optimizer-tau.vercel.app
 - **Source code:** https://github.com/musangipranavi/tokenwise-llm-cost-optimizer
 
-The application is deployed on Vercel.
+The application is configured for deployment on Vercel. Verify the production URL before submission.
 
 ## Project Documentation
 
@@ -135,6 +147,8 @@ The application is deployed on Vercel.
 - `GTM.md` — Go-to-market strategy.
 - `UNIT_ECONOMICS.md` — Business and unit economics assumptions.
 
-## Status
+## Project Status
 
-The application is deployed, and the reported local quality checks and mobile Lighthouse audit passed. Live provider billing and paid API execution remain unverified. Screenshots and a demonstration video must be added before final submission.
+The application has passed the reported local TypeScript checks, linting, automated tests, and production build. The production Lighthouse audit previously reported 91 Performance, 100 Accessibility, 100 Best Practices, and 100 SEO.
+
+Mock intake and report-sharing functionality have been exercised locally. Live provider execution and paid API billing remain unverified.
